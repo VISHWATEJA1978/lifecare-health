@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}LifeCare Health - Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to LifeCare Health</h1>
+    <p>Doctor-Patient Appointment System</p>
+    
+    <div class="button-group">
+        <a href="{{ url_for('patient_login') }}" class="btn btn-primary">Patient Login</a>
+        <a href="{{ url_for('patient_register') }}" class="btn btn-primary">Patient Register</a>
+        <a href="{{ url_for('doctor_login') }}" class="btn btn-primary">Doctor Login</a>
+        <a href="{{ url_for('doctor_register') }}" class="btn btn-primary">Doctor Register</a>
+        <a href="{{ url_for('admin_login') }}" class="btn btn-primary">Admin Login</a>
+    </div>
+</div>
+{% endblock %}

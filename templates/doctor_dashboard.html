@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard - LifeCare Health{% endblock %}
+
+{% block content %}
+<div style="background: white; border-radius: 10px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h2 style="color: #667eea; margin-bottom: 10px;">Welcome, Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h2>
+    <p><strong>Speciality:</strong> {{ doctor.speciality }}</p>
+    <p><strong>Phone:</strong> {{ doctor.phone_no }}</p>
+    <p><strong>Address:</strong> {{ doctor.address }}</p>
+</div>
+
+<!-- Appointment Requests -->
+<div style="background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h3 style="color: #667eea; margin-bottom: 20px;">Appointment Requests & Approvals</h3>
+    
+    {% if appointments %}
+        {% for appointment in appointments %}
+            <div class="appointment-card {% if appointment.status == 'approved' %}approved{% elif appointment.status == 'pending' %}pending{% elif appointment.status == 'deleted' %}deleted{% endif %}">
+                <div class="appointment-info">
+                    <div>
+                        <p><strong>Patient:</strong> {{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</p>
+                        <p><strong>Phone:</strong> {{ appointment.patient.phone_no }}</p>
+                    </div>
+                    <div>
+                        <p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
+                        <p><strong>Time:</strong> {{ appointment.appointment_time }}</p>
+                    </div>
+                    <div>
+                        <p><strong>Status:</strong> <span style="text-transform: uppercase; font-weight: bold; color: 
+                            {% if appointment.status == 'approved' %}#28a745{% elif appointment.status == 'pending' %}#ffc107{% else %}#dc3545{% endif %}">
+                            {{ appointment.status }}
+                        </span></p>
+                        {% if appointment.reason %}
+                            <p><strong>Reason:</strong> {{ appointment.reason }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if appointment.status == 'pending' %}
+                    <div class="action-buttons" style="margin-top: 15px;">
+                        <form method="POST" action="{{ url_for('approve_appointment', apt_id=appointment.id) }}" style="display: inline;">
+                            <button type="submit" class="btn btn-success">Approve</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('delete_appointment', apt_id=appointment.id) }}" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Reject</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You have no appointment requests.</p>
+    {% endif %}
+</div>
+{% endblock %}

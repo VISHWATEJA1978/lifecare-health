@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - LifeCare Health{% endblock %}
+
+{% block content %}
+<h2 style="color: white; text-align: center; margin-bottom: 30px;">Admin Dashboard</h2>
+
+<!-- Pending Registrations -->
+<div style="background: white; border-radius: 10px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h3 style="color: #667eea; margin-bottom: 20px;">⏳ Pending Patient Registrations</h3>
+    
+    {% if pending_patients %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>DOB</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in pending_patients %}
+                        <tr>
+                            <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                            <td>{{ patient.phone_no }}</td>
+                            <td>{{ patient.date_of_birth }}</td>
+                            <td>{{ patient.address }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('approve_patient', patient_id=patient.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-success">Approve</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('delete_patient', patient_id=patient.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No pending patient registrations.</p>
+    {% endif %}
+</div>
+
+<!-- Pending Doctor Registrations -->
+<div style="background: white; border-radius: 10px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h3 style="color: #667eea; margin-bottom: 20px;">⏳ Pending Doctor Registrations</h3>
+    
+    {% if pending_doctors %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Doctor ID</th>
+                        <th>Speciality</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in pending_doctors %}
+                        <tr>
+                            <td>Dr. {{ doctor.first_name }} {{ doctor.last_name }}</td>
+                            <td>{{ doctor.doctor_id }}</td>
+                            <td>{{ doctor.speciality }}</td>
+                            <td>{{ doctor.phone_no }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('approve_doctor', doctor_id=doctor.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-success">Approve</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('delete_doctor', doctor_id=doctor.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No pending doctor registrations.</p>
+    {% endif %}
+</div>
+
+<!-- Approved Patients -->
+<div style="background: white; border-radius: 10px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h3 style="color: #28a745; margin-bottom: 20px;">✓ Approved Patients</h3>
+    
+    {% if approved_patients %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>DOB</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in approved_patients %}
+                        <tr>
+                            <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                            <td>{{ patient.phone_no }}</td>
+                            <td>{{ patient.date_of_birth }}</td>
+                            <td>{{ patient.address }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('delete_patient', patient_id=patient.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No approved patients.</p>
+    {% endif %}
+</div>
+
+<!-- Approved Doctors -->
+<div style="background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h3 style="color: #28a745; margin-bottom: 20px;">✓ Approved Doctors</h3>
+    
+    {% if approved_doctors %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Doctor ID</th>
+                        <th>Speciality</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in approved_doctors %}
+                        <tr>
+                            <td>Dr. {{ doctor.first_name }} {{ doctor.last_name }}</td>
+                            <td>{{ doctor.doctor_id }}</td>
+                            <td>{{ doctor.speciality }}</td>
+                            <td>{{ doctor.phone_no }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('delete_doctor', doctor_id=doctor.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No approved doctors.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Login - LifeCare Health{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Patient Login</h2>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" name="phone_no" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password *</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <div class="form-footer">
+        Don't have an account? <a href="{{ url_for('patient_register') }}">Register here</a><br><br>
+        <a href="{{ url_for('index') }}">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

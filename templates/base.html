@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LifeCare Health - Doctor-Patient Appointment System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if 'user_id' in session %}
+    <nav>
+        <div class="container">
+            <h1>LifeCare Health</h1>
+            <ul>
+                {% if session['user_type'] == 'patient' %}
+                    <li><a href="{{ url_for('patient_dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('patient_update_profile') }}">Update Profile</a></li>
+                    <li><a href="{{ url_for('patient_logout') }}">Logout</a></li>
+                {% elif session['user_type'] == 'doctor' %}
+                    <li><a href="{{ url_for('doctor_dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('doctor_update_profile') }}">Update Profile</a></li>
+                    <li><a href="{{ url_for('doctor_logout') }}">Logout</a></li>
+                {% elif session['user_type'] == 'super_admin' %}
+                    <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('admin_logout') }}">Logout</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
